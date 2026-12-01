@@ -7,9 +7,9 @@ import IconClock from "./icons/IconClock.astro";
 interface Props {
 	heading: string;
 	rates: {
-		standard: { amount: number; label: string };
-		evening: { amount: number; label: string; time: string };
-		effectiveDate: string;
+		standard: { amount: number; newAmount: number; label: string };
+		evening: { amount: number; newAmount: number; label: string; time: string };
+		newRatesFrom: string;
 	};
 	session: {
 		duration: string;
@@ -45,12 +45,13 @@ const { heading, rates, session, noConsultations, languages, Content } =
           <div class="rate-item">
             <span class="rate-item__amount">€{rates.standard.amount}</span>
             <span class="rate-item__label">{rates.standard.label}</span>
+            <span class="rate-item__new">€{rates.standard.newAmount} <small>{rates.newRatesFrom}</small></span>
           </div>
           <div class="rate-item">
             <span class="rate-item__amount">€{rates.evening.amount}</span>
             <span class="rate-item__label">{rates.evening.label} <em>({rates.evening.time})</em></span>
+            <span class="rate-item__new">€{rates.evening.newAmount} <small>{rates.newRatesFrom}</small></span>
           </div>
-          <p class="rate-note">v.a. {rates.effectiveDate}</p>
         </div>
       </div>
 
@@ -131,6 +132,10 @@ const { heading, rates, session, noConsultations, languages, Content } =
     }
   }
 
+  .practical__notes {
+    margin-top: 4rem;
+  }
+
   .practical__sub {
     font-family: var(--font-ui);
     font-size: 0.75rem;
@@ -180,12 +185,18 @@ const { heading, rates, session, noConsultations, languages, Content } =
     color: var(--color-water);
   }
 
-  .rate-note {
+  .rate-item__new {
+    margin-top: 0.5rem;
     font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-clay);
+  }
+
+  .rate-item__new small {
     font-size: 0.75rem;
+    font-weight: 400;
     color: var(--color-muted);
-    margin: 0;
-    opacity: 0.7;
   }
 
   /* Policy list */
