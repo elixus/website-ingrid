@@ -44,18 +44,13 @@ const practicalCollection = defineCollection({
 	schema: z.object({
 		heading: z.string(),
 		rates: z.object({
-			standard: z.object({
-				amount: z.number(),
-				newAmount: z.number(),
-				label: z.string(),
-			}),
+			standard: z.object({ amount: z.number(), label: z.string() }),
 			evening: z.object({
 				amount: z.number(),
-				newAmount: z.number(),
 				label: z.string(),
 				time: z.string(),
 			}),
-			newRatesFrom: z.string(),
+			effectiveDate: z.string(),
 		}),
 		session: z.object({
 			duration: z.string(),
